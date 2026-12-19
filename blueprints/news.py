@@ -38,7 +38,11 @@ def add_news():
                 return render_template('add_news.html', form=form, message='Такая новость уже есть')
 
             news = News()
-            form.populate_obj(news)
+            news.title = form.title.data
+            news.content = form.content.data
+            news.category_id = form.category_id.data
+            news.author_id = current_user.id
+            
 
             if 'sa' in request.form:
                 news.status = 'Черновик'

@@ -14,6 +14,7 @@ class UserLevel(str, Enum):
     ADMIN = "admin"
 
 
+
 class User(SqlAlchemyBase, UserMixin, SerializerMixin):
     __tablename__ = 'users'
     

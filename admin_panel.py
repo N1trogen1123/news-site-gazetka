@@ -4,7 +4,7 @@ from flask_admin.contrib.sqla import ModelView
 from flask_login import current_user
 
 from data import db_session
-from data.users import User
+from data.users import User, UserLevel
 from data.news import News
 from data.categories import Categories
 from data.moderation_logs import ModerationLogs
@@ -13,7 +13,7 @@ from data.db_session import db_session
 
 class AdminAccess(ModelView):
     def is_accessible(self):
-        return current_user.is_authenticated and current_user.level == 'admin' and current_user.is_banned != 1
+        return current_user.is_authenticated and current_user.level == UserLevel.ADMIN and current_user.is_banned != 1
 
     def inaccessible_callback(self, name, **kwargs):
         return abort(403)

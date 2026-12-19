@@ -28,6 +28,7 @@ def global_init(db_url: str = None):
             db_url += "?check_same_thread=False"
         elif "check_same_thread" not in db_url:
             db_url += "&check_same_thread=False"
+        
 
     print(f" Подключение к БД: {db_url.split('@')[-1] if '@' in db_url else db_url}")
 
@@ -41,7 +42,8 @@ def global_init(db_url: str = None):
     # Импортируем модели, чтобы SQLAlchemy знал о них
     from . import __all_models
 
-    #SqlAlchemyBase.metadata.create_all(engine)
+    if ':memory:' in db_url:
+        SqlAlchemyBase.metadata.create_all(engine)
 
 
 def create_session() -> Session:

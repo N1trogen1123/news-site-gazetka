@@ -3,6 +3,7 @@ from flask import abort, g
 from flask_login import current_user
 from data import db_session
 from data.news import News
+from data.users import UserLevel
 
 def author_or_staff_required(f): # 1 уровень: принимает саму функцию роута
     @wraps(f)
@@ -29,7 +30,7 @@ def author_or_staff_required(f): # 1 уровень: принимает саму
 
         # 5. Сверяем author_id из вашей модели с текущим пользователем
         is_author = record.author_id == current_user.id
-        is_staff = current_user.level in ['admin', 'moderator']
+        is_staff = current_user.level in [UserLevel.ADMIN, UserLevel.MODERATOR]
 
         if not (is_author or is_staff):
             db_sess.close()
