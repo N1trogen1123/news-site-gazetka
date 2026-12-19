@@ -2,7 +2,7 @@ import datetime
 
 from data import db_session
 from data.news import News
-from data.users import User
+from data.users import User, UserLevel
 from data.categories import Categories
 from data.moderation_logs import ModerationLogs
 
@@ -20,7 +20,7 @@ mod_bp = Blueprint('moder', __name__)
 
 @mod_bp.route('/moderation')
 @login_required
-@required_role(['admin', 'moderator'])
+@required_role([UserLevel.ADMIN, UserLevel.MODERATOR])
 @is_banned
 def moderation():
     """Страница модерации новостей"""
@@ -39,7 +39,7 @@ def moderation():
 
 @mod_bp.route('/moderate/<int:id>/<action>/')
 @login_required
-@required_role(['admin', 'moderator'])
+@required_role([UserLevel.ADMIN, UserLevel.MODERATOR])
 @is_banned
 def moderate_news(id, action, comment='Причина не указана'):
     """Обработка модерации новости (одобрение/отклонение)"""
@@ -83,7 +83,7 @@ def moderate_news(id, action, comment='Причина не указана'):
 
 @mod_bp.route('/moderation/<int:id>', methods=['GET', 'POST'])
 @login_required
-@required_role(['admin', 'moderator'])
+@required_role([UserLevel.ADMIN, UserLevel.MODERATOR])
 @is_banned
 def moderate_news_id(id):
     db_sess = db_session.create_session()

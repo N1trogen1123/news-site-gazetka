@@ -9,9 +9,9 @@ from datetime import datetime
 
 
 class UserLevel(str, Enum):
-    USER = user = "user"
-    MODERATOR = moderator = "moderator"
-    ADMIN = admin = "admin"
+    USER = "user"
+    MODERATOR = "moderator"
+    ADMIN = "admin"
 
 
 
